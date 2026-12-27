@@ -96,7 +96,15 @@ jobs:
 
       - name: Build debug APK
         working-directory: android
-        run: ../frontend/node_modules/.bin/tauri android build --apk --debug --target aarch64
+        run: |
+          set -o pipefail
+          ../frontend/node_modules/.bin/tauri android build --apk --debug --target aarch64 2>&1 | tee "$RUNNER_TEMP/apk-build.log"
+
+      - name: Surface APK build log on failure
+        if: failure()
+        run: |
+          echo "::error::--- APK build log (tail) ---"
+          tail -n 100 "$RUNNER_TEMP/apk-build.log" | while IFS= read -r line; do echo "::error::$line"; done
 
       - name: Upload APK
         uses: actions/upload-artifact@v7
