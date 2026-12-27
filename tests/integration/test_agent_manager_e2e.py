@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from ultron.agents.manager import AgentManager
+from arq0n.agents.manager import AgentManager
 
 
 @pytest.fixture

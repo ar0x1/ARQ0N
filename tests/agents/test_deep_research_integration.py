@@ -16,12 +16,12 @@ import json
 from pathlib import Path
 from unittest.mock import MagicMock
 
-from ultron.agents.deep_research import DeepResearchAgent
-from ultron.connectors._stubs import Document
-from ultron.connectors.pipeline import IngestionPipeline
-from ultron.connectors.retriever import TwoStageRetriever
-from ultron.connectors.store import KnowledgeStore
-from ultron.tools.knowledge_search import KnowledgeSearchTool
+from arq0n.agents.deep_research import DeepResearchAgent
+from arq0n.connectors._stubs import Document
+from arq0n.connectors.pipeline import IngestionPipeline
+from arq0n.connectors.retriever import TwoStageRetriever
+from arq0n.connectors.store import KnowledgeStore
+from arq0n.tools.knowledge_search import KnowledgeSearchTool
 
 # ---------------------------------------------------------------------------
 # Helpers

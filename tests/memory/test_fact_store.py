@@ -1,4 +1,4 @@
-"""Tests for the persistent fact store (ultron.memory.store)."""
+"""Tests for the persistent fact store (arq0n.memory.store)."""
 
 from __future__ import annotations
 
@@ -9,8 +9,8 @@ import time
 
 import pytest
 
-from ultron.core.registry import FactStoreRegistry
-from ultron.memory.store import (
+from arq0n.core.registry import FactStoreRegistry
+from arq0n.memory.store import (
     TRUST_AUTO,
     TRUST_TRUSTED,
     TRUST_UNTRUSTED,
@@ -465,8 +465,8 @@ def test_create_fact_store_uses_fact_store_registry(tmp_path):
     assert isinstance(store, CustomFactStore)
 
 
-def test_create_fact_store_default_path_uses_openjarvis_home(tmp_path, monkeypatch):
-    monkeypatch.setenv("OPENJARVIS_HOME", str(tmp_path))
+def test_create_fact_store_default_path_uses_arq0n_home(tmp_path, monkeypatch):
+    monkeypatch.setenv("ARQ0N_HOME", str(tmp_path))
 
     store = create_fact_store("local")
 

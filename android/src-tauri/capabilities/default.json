@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/mobile-schema.json",
   "identifier": "default",
-  "description": "The Ultron HUD: core APIs and the phone own plugins",
+  "description": "The ARQ0N HUD: core APIs and the phone own plugins",
   "windows": ["main"],
-  "permissions": ["core:default", "ultronvoice:default", "ultronbrain:default", "ultronpilot:default", "ultroncommand:default", "ultronupdate:default"]
+  "permissions": ["core:default", "arq0nvoice:default", "arq0nbrain:default", "arq0npilot:default", "arq0ncommand:default", "arq0nupdate:default"]
 }

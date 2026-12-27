@@ -1,4 +1,4 @@
-//! Open Ultron for Android. The HUD (frontend/) does the work; this shell adds
+//! ARQ0N for Android. The HUD (frontend/) does the work; this shell adds
 //! the phone's own speech recognizer and voice (VoicePlugin.kt), since Android's
 //! WebView has no Web Speech API.
 
@@ -6,10 +6,10 @@ use tauri::plugin::{Builder, TauriPlugin};
 use tauri::Runtime;
 
 fn voice<R: Runtime>() -> TauriPlugin<R> {
-    Builder::new("ultronvoice")
+    Builder::new("arq0nvoice")
         .setup(|_app, _api| {
             #[cfg(target_os = "android")]
-            _api.register_android_plugin("com.ultron.phone", "VoicePlugin")?;
+            _api.register_android_plugin("com.arq0n.phone", "VoicePlugin")?;
             Ok(())
         })
         .build()
@@ -17,10 +17,10 @@ fn voice<R: Runtime>() -> TauriPlugin<R> {
 
 /// The phone's own brain: Gemma on the phone, and AI services a web page can't call.
 fn brain<R: Runtime>() -> TauriPlugin<R> {
-    Builder::new("ultronbrain")
+    Builder::new("arq0nbrain")
         .setup(|_app, _api| {
             #[cfg(target_os = "android")]
-            _api.register_android_plugin("com.ultron.phone", "BrainPlugin")?;
+            _api.register_android_plugin("com.arq0n.phone", "BrainPlugin")?;
             Ok(())
         })
         .build()
@@ -28,10 +28,10 @@ fn brain<R: Runtime>() -> TauriPlugin<R> {
 
 /// Pilot: does things in other apps for you, once Android's Accessibility switch is on.
 fn pilot<R: Runtime>() -> TauriPlugin<R> {
-    Builder::new("ultronpilot")
+    Builder::new("arq0npilot")
         .setup(|_app, _api| {
             #[cfg(target_os = "android")]
-            _api.register_android_plugin("com.ultron.phone", "PilotPlugin")?;
+            _api.register_android_plugin("com.arq0n.phone", "PilotPlugin")?;
             Ok(())
         })
         .build()
@@ -39,21 +39,21 @@ fn pilot<R: Runtime>() -> TauriPlugin<R> {
 
 /// Instant commands that need no AI: open an app, alarms, timers, music, volume, flashlight.
 fn command<R: Runtime>() -> TauriPlugin<R> {
-    Builder::new("ultroncommand")
+    Builder::new("arq0ncommand")
         .setup(|_app, _api| {
             #[cfg(target_os = "android")]
-            _api.register_android_plugin("com.ultron.phone", "CommandPlugin")?;
+            _api.register_android_plugin("com.arq0n.phone", "CommandPlugin")?;
             Ok(())
         })
         .build()
 }
 
-/// Ultron's own updates: download a new version from this project's releases, open Android's installer.
+/// ARQ0N's own updates: download a new version from this project's releases, open Android's installer.
 fn update<R: Runtime>() -> TauriPlugin<R> {
-    Builder::new("ultronupdate")
+    Builder::new("arq0nupdate")
         .setup(|_app, _api| {
             #[cfg(target_os = "android")]
-            _api.register_android_plugin("com.ultron.phone", "UpdatePlugin")?;
+            _api.register_android_plugin("com.arq0n.phone", "UpdatePlugin")?;
             Ok(())
         })
         .build()
@@ -68,5 +68,5 @@ pub fn run() {
         .plugin(command())
         .plugin(update())
         .run(tauri::generate_context!())
-        .expect("error while running Ultron");
+        .expect("error while running ARQ0N");
 }

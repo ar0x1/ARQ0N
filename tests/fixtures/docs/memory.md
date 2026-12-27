@@ -1,6 +1,6 @@
 # Memory and Retrieval
 
-Ultron stores facts the agent has learned so it can retrieve them later.
+ARQ0N stores facts the agent has learned so it can retrieve them later.
 
 ## Backends
 

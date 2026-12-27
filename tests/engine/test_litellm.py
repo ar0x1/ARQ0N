@@ -5,9 +5,9 @@ from __future__ import annotations
 from types import SimpleNamespace
 from unittest import mock
 
-from ultron.core.registry import EngineRegistry
-from ultron.core.types import Message, Role
-from ultron.engine.litellm import LiteLLMEngine
+from arq0n.core.registry import EngineRegistry
+from arq0n.core.types import Message, Role
+from arq0n.engine.litellm import LiteLLMEngine
 
 
 class TestLiteLLMEngineHealth:

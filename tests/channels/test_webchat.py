@@ -5,10 +5,10 @@ from __future__ import annotations
 import pytest
 
 from tests.channels.channel_test_helpers import make_common_channel_tests
-from ultron.channels._stubs import ChannelStatus
-from ultron.channels.webchat import WebChatChannel
-from ultron.core.events import EventBus, EventType
-from ultron.core.registry import ChannelRegistry
+from arq0n.channels._stubs import ChannelStatus
+from arq0n.channels.webchat import WebChatChannel
+from arq0n.core.events import EventBus, EventType
+from arq0n.core.registry import ChannelRegistry
 
 
 @pytest.fixture(autouse=True)

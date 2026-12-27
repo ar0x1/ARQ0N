@@ -6,9 +6,9 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from ultron.mcp.client import MCPClient
-from ultron.mcp.protocol import MCPRequest, MCPResponse
-from ultron.tools._stubs import ToolSpec
+from arq0n.mcp.client import MCPClient
+from arq0n.mcp.protocol import MCPRequest, MCPResponse
+from arq0n.tools._stubs import ToolSpec
 
 
 @pytest.fixture
@@ -35,7 +35,7 @@ class TestInitialize:
         assert req.method == "initialize"
         assert req.params["protocolVersion"] == "2025-03-26"
         assert req.params["capabilities"] == {}
-        assert req.params["clientInfo"]["name"] == "openjarvis"
+        assert req.params["clientInfo"]["name"] == "arq0n"
         assert req.params["clientInfo"]["version"] == "0.1.0"
 
     def test_sends_initialized_notification(self, mock_transport):

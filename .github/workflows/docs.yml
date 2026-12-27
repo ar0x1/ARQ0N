@@ -6,13 +6,13 @@ on:
     paths:
       - "docs/**"
       - "mkdocs.yml"
-      - "src/ultron/**"
+      - "src/arq0n/**"
   pull_request:
     branches: [main]
     paths:
       - "docs/**"
       - "mkdocs.yml"
-      - "src/ultron/**"
+      - "src/arq0n/**"
   workflow_dispatch:
 
 permissions:

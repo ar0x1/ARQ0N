@@ -1,0 +1,11 @@
+[package]
+name = "arq0n-sessions"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+arq0n-core = { path = "../arq0n-core" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+rusqlite = { workspace = true }
+uuid = { workspace = true }

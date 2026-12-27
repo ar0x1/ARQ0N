@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from typing import Any, Dict
 
-from ultron.evals.core.types import MetricStats, RunSummary
-from ultron.learning.optimize.optimizer import compute_pareto_frontier
-from ultron.learning.optimize.types import (
+from arq0n.evals.core.types import MetricStats, RunSummary
+from arq0n.learning.optimize.optimizer import compute_pareto_frontier
+from arq0n.learning.optimize.types import (
     ObjectiveSpec,
     TrialConfig,
     TrialResult,
@@ -53,7 +53,7 @@ def _make_trial_with_summary(
     defaults: Dict[str, Any] = dict(
         benchmark="test",
         category="reasoning",
-        backend="ultron-direct",
+        backend="arq0n-direct",
         model="test-model",
         total_samples=10,
         scored_samples=10,

@@ -8,10 +8,10 @@ from __future__ import annotations
 
 import pytest
 
-from ultron.core.events import EventBus, EventType
-from ultron.skills.manager import SkillManager
-from ultron.skills.tool_adapter import SkillTool
-from ultron.system import SystemBuilder
+from arq0n.core.events import EventBus, EventType
+from arq0n.skills.manager import SkillManager
+from arq0n.skills.tool_adapter import SkillTool
+from arq0n.system import SystemBuilder
 
 
 @pytest.mark.live
@@ -44,7 +44,7 @@ class TestSkillSystemIntegration:
         mgr = SkillManager(bus=bus)
         from pathlib import Path
 
-        mgr.discover(paths=[Path("~/.openjarvis/skills/").expanduser()])
+        mgr.discover(paths=[Path("~/.arq0n/skills/").expanduser()])
 
         catalog = mgr.get_catalog_xml()
         assert "<available_skills>" in catalog
@@ -59,7 +59,7 @@ class TestSkillSystemIntegration:
         mgr = SkillManager(bus=bus)
         from pathlib import Path
 
-        mgr.discover(paths=[Path("~/.openjarvis/skills/").expanduser()])
+        mgr.discover(paths=[Path("~/.arq0n/skills/").expanduser()])
 
         # Test instruction-only skill
         tools = mgr.get_skill_tools()
@@ -126,10 +126,10 @@ class TestSkillEventsAndTracing:
 
     def test_skill_execution_emits_events(self):
         """Running a structured skill emits SKILL_EXECUTE_START/END events."""
-        from ultron.core.types import ToolResult
-        from ultron.skills.executor import SkillExecutor
-        from ultron.skills.types import SkillManifest, SkillStep
-        from ultron.tools._stubs import BaseTool, ToolExecutor, ToolSpec
+        from arq0n.core.types import ToolResult
+        from arq0n.skills.executor import SkillExecutor
+        from arq0n.skills.types import SkillManifest, SkillStep
+        from arq0n.tools._stubs import BaseTool, ToolExecutor, ToolSpec
 
         class EchoTool(BaseTool):
             tool_id = "echo"

@@ -6,9 +6,9 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from ultron.core.events import EventBus, EventType
-from ultron.core.types import TelemetryRecord
-from ultron.telemetry.store import TelemetryStore
+from arq0n.core.events import EventBus, EventType
+from arq0n.core.types import TelemetryRecord
+from arq0n.telemetry.store import TelemetryStore
 
 
 class TestTelemetryStore:
@@ -208,7 +208,7 @@ class TestTelemetryStore:
         store.close()
 
     def test_record_mining_stats_persists(self, tmp_path: Path) -> None:
-        from ultron.mining._stubs import MiningStats
+        from arq0n.mining._stubs import MiningStats
 
         store = TelemetryStore(tmp_path / "test.db")
         store.record_mining_stats(

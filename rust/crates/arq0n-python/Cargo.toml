@@ -1,0 +1,32 @@
+[package]
+name = "arq0n-python"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "arq0n_rust"
+crate-type = ["cdylib"]
+
+[dependencies]
+arq0n-core = { path = "../arq0n-core" }
+arq0n-engine = { path = "../arq0n-engine" }
+arq0n-security = { path = "../arq0n-security" }
+arq0n-tools = { path = "../arq0n-tools" }
+arq0n-agents = { path = "../arq0n-agents" }
+arq0n-traces = { path = "../arq0n-traces" }
+arq0n-telemetry = { path = "../arq0n-telemetry" }
+arq0n-learning = { path = "../arq0n-learning" }
+arq0n-mcp = { path = "../arq0n-mcp" }
+arq0n-sessions = { path = "../arq0n-sessions" }
+arq0n-workflow = { path = "../arq0n-workflow" }
+arq0n-skills = { path = "../arq0n-skills" }
+arq0n-recipes = { path = "../arq0n-recipes" }
+arq0n-templates = { path = "../arq0n-templates" }
+arq0n-a2a = { path = "../arq0n-a2a" }
+arq0n-scheduler = { path = "../arq0n-scheduler" }
+pyo3 = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+once_cell = { workspace = true }
+parking_lot = { workspace = true }

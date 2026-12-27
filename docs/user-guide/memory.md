@@ -54,11 +54,11 @@ Each retrieval returns a list of `RetrievalResult` objects:
 The default backend using SQLite's built-in FTS5 full-text search extension. Zero external dependencies -- uses Python's standard `sqlite3` module.
 
 - **Scoring:** BM25 ranking via FTS5 MATCH queries
-- **Persistence:** SQLite database file (default: `~/.openjarvis/memory.db`)
+- **Persistence:** SQLite database file (default: `~/.arq0n/memory.db`)
 - **Dependencies:** None (built into Python)
 
 ```python
-from ultron.core.registry import MemoryRegistry
+from arq0n.core.registry import MemoryRegistry
 
 backend = MemoryRegistry.create("sqlite", db_path="./memory.db")
 doc_id = backend.store("Hello world", source="test.txt")
@@ -156,8 +156,8 @@ Combines a sparse retriever and a dense retriever using Reciprocal Rank Fusion (
 - **Dependencies:** Depends on sub-backends
 
 ```python
-from ultron.tools.storage.bm25 import BM25Memory
-from ultron.tools.storage.faiss_backend import FAISSMemory
+from arq0n.tools.storage.bm25 import BM25Memory
+from arq0n.tools.storage.faiss_backend import FAISSMemory
 
 sparse = BM25Memory()
 dense = FAISSMemory()
@@ -173,7 +173,7 @@ backend = MemoryRegistry.create(
 ```
 
 !!! note "Backward compatibility"
-    The old `from ultron.memory.bm25 import BM25Memory` still works via backward-compatibility shims, but new code should use the canonical `ultron.tools.storage.*` imports.
+    The old `from arq0n.memory.bm25 import BM25Memory` still works via backward-compatibility shims, but new code should use the canonical `arq0n.tools.storage.*` imports.
 
 | Parameter       | Default | Description                              |
 |-----------------|---------|------------------------------------------|
@@ -272,8 +272,8 @@ files use their dedicated readers instead of this check.
 
 ```python
 from pathlib import Path
-from ultron.tools.storage.chunking import ChunkConfig
-from ultron.tools.storage.ingest import ingest_path
+from arq0n.tools.storage.chunking import ChunkConfig
+from arq0n.tools.storage.ingest import ingest_path
 
 # Default chunking
 chunks = ingest_path(Path("./docs/"))
@@ -313,7 +313,7 @@ When memory context injection is enabled (the default), queries are automaticall
 The following context was retrieved from the knowledge base.
 Use it to inform your response, citing sources where applicable:
 
-[Source: docs/intro.md] Ultron is a modular AI framework...
+[Source: docs/intro.md] ARQ0N is a modular AI framework...
 
 [Source: docs/config.md] Configuration is stored in TOML format...
 ```
@@ -323,7 +323,7 @@ Use it to inform your response, citing sources where applicable:
 === "CLI"
 
     ```bash
-    ultron ask --no-context "Tell me about Python"
+    arq0n ask --no-context "Tell me about Python"
     ```
 
 === "Python SDK"
@@ -338,27 +338,27 @@ Use it to inform your response, citing sources where applicable:
 
 ```bash
 # Index a directory
-ultron memory index ./docs/
+arq0n memory index ./docs/
 
 # Index with custom chunking
-ultron memory index ./notes/ --chunk-size 256 --chunk-overlap 32
+arq0n memory index ./notes/ --chunk-size 256 --chunk-overlap 32
 
 # Search the memory store
-ultron memory search "machine learning"
+arq0n memory search "machine learning"
 
 # Search with more results
-ultron memory search -k 10 "neural networks"
+arq0n memory search -k 10 "neural networks"
 
 # Show memory statistics
-ultron memory stats
+arq0n memory stats
 ```
 
 ## SDK Usage
 
 ```python
-from ultron import Ultron
+from arq0n import ARQ0N
 
-j = Ultron()
+j = ARQ0N()
 
 # Index documents
 result = j.memory.index("./docs/", chunk_size=512, chunk_overlap=64)

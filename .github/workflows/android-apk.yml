@@ -96,12 +96,20 @@ jobs:
 
       - name: Build debug APK
         working-directory: android
-        run: ../frontend/node_modules/.bin/tauri android build --apk --debug --target aarch64
+        run: |
+          set -o pipefail
+          ../frontend/node_modules/.bin/tauri android build --apk --debug --target aarch64 2>&1 | tee "$RUNNER_TEMP/apk-build.log"
+
+      - name: Surface APK build log on failure
+        if: failure()
+        run: |
+          echo "::error::--- APK build log: error context ---"
+          grep -n -i -B2 -A4 'panicked\|message:\|error(\[\|:)' "$RUNNER_TEMP/apk-build.log" | head -40 | while IFS= read -r line; do echo "::error::$line"; done
 
       - name: Upload APK
         uses: actions/upload-artifact@v7
         with:
-          name: Ultron-1.0.6-android-arm64-debug-apk
+          name: ARQ0N-1.0.6-android-arm64-debug-apk
           path: android/src-tauri/gen/android/app/build/outputs/**/*.apk
           if-no-files-found: error
           retention-days: 14

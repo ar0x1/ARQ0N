@@ -15,11 +15,11 @@ except ImportError:  # respx is an optional test-only dep; MockTransport tests
     respx = None  # type: ignore[assignment]  # still run without it.
     _HAS_RESPX = False
 
-from ultron.core.registry import EngineRegistry
-from ultron.core.types import Message, Role
-from ultron.engine._base import EngineConnectionError
-from ultron.engine._openai_compat import EngineContextLengthError
-from ultron.engine.openai_compat_engines import MLXEngine, VLLMEngine
+from arq0n.core.registry import EngineRegistry
+from arq0n.core.types import Message, Role
+from arq0n.engine._base import EngineConnectionError
+from arq0n.engine._openai_compat import EngineContextLengthError
+from arq0n.engine.openai_compat_engines import MLXEngine, VLLMEngine
 
 # respx-backed tests exercise the SYNC client paths (generate/list_models/health)
 # and skip cleanly when respx is absent; the async stream/timeout/disconnect tests

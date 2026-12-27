@@ -1,11 +1,11 @@
 # Scheduled Personal Ops
 
-This tutorial demonstrates how to use Ultron to run **autonomous scheduled agents** that perform recurring personal tasks on a cron-like schedule.
+This tutorial demonstrates how to use ARQ0N to run **autonomous scheduled agents** that perform recurring personal tasks on a cron-like schedule.
 
 ## What This Demonstrates
 
-- Using the `Ultron` SDK with different agent types (`orchestrator`, `native_react`) and tool sets
-- Configuring recurring schedules via TOML and the `ultron scheduler` CLI
+- Using the `ARQ0N` SDK with different agent types (`orchestrator`, `native_react`) and tool sets
+- Configuring recurring schedules via TOML and the `arq0n scheduler` CLI
 - Integrating with the `TaskScheduler` Python API for programmatic task registration
 - Graceful error handling when an inference engine is not available
 
@@ -41,26 +41,26 @@ uv run python examples/scheduled_ops/daily_digest.py \
 
 ### 2. Set up schedules using the CLI
 
-Register each script as a recurring task with `ultron scheduler create`:
+Register each script as a recurring task with `arq0n scheduler create`:
 
 ```bash
 # Morning digest every day at 9 AM
-ultron scheduler create "Run daily news digest" \
+arq0n scheduler create "Run daily news digest" \
     --type cron --value "0 9 * * *"
 
 # Weekly code review every Monday at 8 AM
-ultron scheduler create "Run weekly code review" \
+arq0n scheduler create "Run weekly code review" \
     --type cron --value "0 8 * * 1"
 
 # Gym check on MWF at 6 AM
-ultron scheduler create "Check gym schedule" \
+arq0n scheduler create "Check gym schedule" \
     --type cron --value "0 6 * * 1,3,5"
 ```
 
 Then start the scheduler daemon:
 
 ```bash
-ultron scheduler start
+arq0n scheduler start
 ```
 
 ### 3. Use the TOML configuration
@@ -88,8 +88,8 @@ uv run python examples/scheduled_ops/gym_scheduler.py --register --gym "Planet F
 This uses `TaskScheduler` and `SchedulerStore` directly:
 
 ```python
-from ultron.scheduler import TaskScheduler
-from ultron.scheduler.store import SchedulerStore
+from arq0n.scheduler import TaskScheduler
+from arq0n.scheduler.store import SchedulerStore
 
 store = SchedulerStore()
 scheduler = TaskScheduler(store)
@@ -109,15 +109,15 @@ To send results to a Slack channel (or any other supported channel), pipe the ou
 
 ```bash
 # Pipe output to a channel
-uv run python examples/scheduled_ops/daily_digest.py | ultron channel send slack
+uv run python examples/scheduled_ops/daily_digest.py | arq0n channel send slack
 
 # Or add channel output inside the script:
-# from ultron.channels import ChannelRegistry
+# from arq0n.channels import ChannelRegistry
 # channel = ChannelRegistry.create("slack", webhook_url="https://hooks.slack.com/...")
 # channel.send(response)
 ```
 
-See `ultron channel list` for all available channels.
+See `arq0n channel list` for all available channels.
 
 ## Customization Tips
 
@@ -125,5 +125,5 @@ See `ultron channel list` for all available channels.
 - **Review window**: Use `--days 14` with `code_review.py` for a two-week review cycle.
 - **Different agents**: Swap `orchestrator` for `native_react` (or vice versa) in the scripts to compare agent behavior.
 - **Add tools**: Extend the `tools` list in any script (e.g., add `"calculator"` or `"file_write"` for saving reports to disk).
-- **Model selection**: Use `--model` to target a specific model, or let Ultron auto-select from what is available.
+- **Model selection**: Use `--model` to target a specific model, or let ARQ0N auto-select from what is available.
 - **Cron expressions**: Standard five-field cron syntax is supported. Install `croniter` for full expression parsing; without it, basic hour/minute patterns still work.

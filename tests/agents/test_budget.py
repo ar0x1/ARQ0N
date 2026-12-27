@@ -1,7 +1,7 @@
-from ultron.agents._stubs import AgentResult
-from ultron.agents.executor import AgentExecutor
-from ultron.agents.manager import AgentManager
-from ultron.core.events import EventBus, EventType
+from arq0n.agents._stubs import AgentResult
+from arq0n.agents.executor import AgentExecutor
+from arq0n.agents.manager import AgentManager
+from arq0n.core.events import EventBus, EventType
 
 
 def test_budget_exceeded_sets_status(tmp_path):

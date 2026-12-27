@@ -8,9 +8,9 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from ultron.connectors.retriever import ColBERTReranker, Reranker, TwoStageRetriever
-from ultron.connectors.store import KnowledgeStore
-from ultron.tools.storage._stubs import RetrievalResult
+from arq0n.connectors.retriever import ColBERTReranker, Reranker, TwoStageRetriever
+from arq0n.connectors.store import KnowledgeStore
+from arq0n.tools.storage._stubs import RetrievalResult
 
 
 def _has_torch() -> bool:

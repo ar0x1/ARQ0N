@@ -15,7 +15,7 @@ User runs `sudo bash install.sh` or invokes the installer from a root shell.
 Re-run as the regular user (without sudo):
 
 ```bash
-curl -fsSL https://codeWithNitish01.github.io/OpenUltron/install.sh | bash
+curl -fsSL https://ar0x1.github.io/ARQ0N/install.sh | bash
 ```
 
 ## Test

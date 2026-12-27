@@ -4,13 +4,13 @@ from __future__ import annotations
 
 import pytest
 
-from ultron.mcp.client import MCPClient
-from ultron.mcp.server import MCPServer
-from ultron.mcp.transport import InProcessTransport
-from ultron.tools._stubs import ToolSpec
-from ultron.tools.calculator import CalculatorTool
-from ultron.tools.mcp_adapter import MCPToolAdapter, MCPToolProvider
-from ultron.tools.think import ThinkTool
+from arq0n.mcp.client import MCPClient
+from arq0n.mcp.server import MCPServer
+from arq0n.mcp.transport import InProcessTransport
+from arq0n.tools._stubs import ToolSpec
+from arq0n.tools.calculator import CalculatorTool
+from arq0n.tools.mcp_adapter import MCPToolAdapter, MCPToolProvider
+from arq0n.tools.think import ThinkTool
 
 
 @pytest.fixture
@@ -103,7 +103,7 @@ class TestMCPToolProvider:
         assert "think" in names
 
     def test_discovered_tools_are_base_tool(self, client):
-        from ultron.tools._stubs import BaseTool
+        from arq0n.tools._stubs import BaseTool
 
         provider = MCPToolProvider(client)
         tools = provider.discover()

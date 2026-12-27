@@ -1,23 +1,23 @@
 ---
 title: Downloads
-description: Download the Ultron desktop app, browser app, CLI, or Python SDK
+description: Download the ARQ0N desktop app, browser app, CLI, or Python SDK
 ---
 
 # Downloads
 
-Ultron runs entirely on your hardware. Choose the interface that fits your workflow.
+ARQ0N runs entirely on your hardware. Choose the interface that fits your workflow.
 
 ---
 
 ## Desktop App
 
-The desktop app is a native window for the Ultron chat UI. All inference and backend
+The desktop app is a native window for the ARQ0N chat UI. All inference and backend
 processing happens on your local machine — the app connects to the backend you start locally.
 
 !!! info "Backend required"
     Start the backend before opening the desktop app. The quickstart script handles everything:
     ```bash
-    git clone https://github.com/codeWithNitish01/OpenUltron.git && cd OpenUltron
+    git clone https://github.com/ar0x1/ARQ0N.git && cd ARQ0N
     ./scripts/quickstart.sh
     ```
 
@@ -25,31 +25,31 @@ processing happens on your local machine — the app connects to the backend you
 
 | Platform | Download | Notes |
 |----------|----------|-------|
-| macOS (Universal) | [:material-download: **Ultron.dmg**](https://github.com/codeWithNitish01/OpenUltron/releases/latest/download/Ultron_universal.dmg) | Apple Silicon + Intel |
-| Windows (x64) | [:material-download: **Ultron-setup.exe**](https://github.com/codeWithNitish01/OpenUltron/releases/latest/download/Ultron_x64-setup.exe) | Windows 10+ |
-| Windows (ARM64) | [:material-download: **Ultron-arm64-setup.exe**](https://github.com/codeWithNitish01/OpenUltron/releases/latest/download/Ultron_arm64-setup.exe) | Windows 11 on ARM |
-| Linux (DEB) | [:material-download: **Ultron.deb**](https://github.com/codeWithNitish01/OpenUltron/releases/latest/download/Ultron_amd64.deb) | Ubuntu, Debian |
-| Linux (RPM) | [:material-download: **Ultron.rpm**](https://github.com/codeWithNitish01/OpenUltron/releases/latest/download/Ultron_x86_64.rpm) | Fedora, RHEL |
-| Linux (AppImage) | [:material-download: **Ultron.AppImage**](https://github.com/codeWithNitish01/OpenUltron/releases/latest/download/Ultron_amd64.AppImage) | Any distro |
+| macOS (Universal) | [:material-download: **ARQ0N.dmg**](https://github.com/ar0x1/ARQ0N/releases/latest/download/ARQ0N_universal.dmg) | Apple Silicon + Intel |
+| Windows (x64) | [:material-download: **ARQ0N-setup.exe**](https://github.com/ar0x1/ARQ0N/releases/latest/download/ARQ0N_x64-setup.exe) | Windows 10+ |
+| Windows (ARM64) | [:material-download: **ARQ0N-arm64-setup.exe**](https://github.com/ar0x1/ARQ0N/releases/latest/download/ARQ0N_arm64-setup.exe) | Windows 11 on ARM |
+| Linux (DEB) | [:material-download: **ARQ0N.deb**](https://github.com/ar0x1/ARQ0N/releases/latest/download/ARQ0N_amd64.deb) | Ubuntu, Debian |
+| Linux (RPM) | [:material-download: **ARQ0N.rpm**](https://github.com/ar0x1/ARQ0N/releases/latest/download/ARQ0N_x86_64.rpm) | Fedora, RHEL |
+| Linux (AppImage) | [:material-download: **ARQ0N.AppImage**](https://github.com/ar0x1/ARQ0N/releases/latest/download/ARQ0N_amd64.AppImage) | Any distro |
 
 !!! tip "All releases"
-    Browse all versions on the [GitHub Releases](https://github.com/codeWithNitish01/OpenUltron/releases) page.
+    Browse all versions on the [GitHub Releases](https://github.com/ar0x1/ARQ0N/releases) page.
 
 ### macOS: "app is damaged" fix
 
 macOS Gatekeeper quarantines apps downloaded from the internet that aren't notarized
-by Apple. If you see **"Ultron is damaged and can't be opened"**, run this in
+by Apple. If you see **"ARQ0N is damaged and can't be opened"**, run this in
 Terminal to clear the quarantine flag:
 
 ```bash
-xattr -cr /Applications/Ultron.app
+xattr -cr /Applications/ARQ0N.app
 ```
 
 Then open the app normally. If you installed from the DMG but haven't moved it to
 `/Applications` yet, point the command at wherever the `.app` bundle is:
 
 ```bash
-xattr -cr ~/Downloads/Ultron.app
+xattr -cr ~/Downloads/ARQ0N.app
 ```
 
 !!! note
@@ -70,8 +70,8 @@ The backend (Ollama, Python API server, inference) runs separately on your machi
 ### Build from source
 
 ```bash
-git clone https://github.com/codeWithNitish01/OpenUltron.git
-cd OpenUltron/frontend
+git clone https://github.com/ar0x1/ARQ0N.git
+cd ARQ0N/frontend
 npm install
 npm run tauri build
 ```
@@ -88,8 +88,8 @@ your machine and the frontend connects via `localhost`.
 ### One-command setup
 
 ```bash
-git clone https://github.com/codeWithNitish01/OpenUltron.git
-cd OpenUltron
+git clone https://github.com/ar0x1/ARQ0N.git
+cd ARQ0N
 ./scripts/quickstart.sh
 ```
 
@@ -108,8 +108,8 @@ If you prefer to run each step yourself:
 === "Step 1: Clone and install"
 
     ```bash
-    git clone https://github.com/codeWithNitish01/OpenUltron.git
-    cd OpenUltron
+    git clone https://github.com/ar0x1/ARQ0N.git
+    cd ARQ0N
     uv sync --extra desktop
     cd frontend && npm install && cd ..
     ```
@@ -125,7 +125,7 @@ If you prefer to run each step yourself:
 === "Step 3: Start backend"
 
     ```bash
-    uv run ultron serve --port 8000
+    uv run arq0n serve --port 8000
     ```
 
 === "Step 4: Start frontend"
@@ -149,44 +149,44 @@ Then open [http://localhost:5173](http://localhost:5173).
 
 ## CLI
 
-The command-line interface is the fastest way to interact with Ultron
+The command-line interface is the fastest way to interact with ARQ0N
 programmatically. Every feature is accessible from the terminal.
 
 ### Install
 
 ```bash
-git clone https://github.com/codeWithNitish01/OpenUltron.git
-cd OpenUltron
+git clone https://github.com/ar0x1/ARQ0N.git
+cd ARQ0N
 uv sync
 ```
 
 ### Verify
 
 ```bash
-ultron --version
-# ultron, version 0.1.0
+arq0n --version
+# arq0n, version 0.1.0
 ```
 
 ### First commands
 
 ```bash
 # Ask a question
-ultron ask "What is the capital of France?"
+arq0n ask "What is the capital of France?"
 
 # Use an agent with tools
-ultron ask --agent orchestrator --tools calculator "What is 137 * 42?"
+arq0n ask --agent orchestrator --tools calculator "What is 137 * 42?"
 
 # Start the API server
-ultron serve --port 8000
+arq0n serve --port 8000
 
 # Run diagnostics
-ultron doctor
+arq0n doctor
 
 # List available models
-ultron model list
+arq0n model list
 
 # Interactive chat
-ultron chat
+arq0n chat
 ```
 
 !!! info "Inference backend required"
@@ -198,22 +198,22 @@ ultron chat
 
 ## Python SDK
 
-For programmatic access, the `Ultron` class provides a high-level sync API.
+For programmatic access, the `ARQ0N` class provides a high-level sync API.
 
 ### Install
 
 ```bash
-git clone https://github.com/codeWithNitish01/OpenUltron.git
-cd OpenUltron
+git clone https://github.com/ar0x1/ARQ0N.git
+cd ARQ0N
 uv sync
 ```
 
 ### Quick example
 
 ```python
-from ultron import Ultron
+from arq0n import ARQ0N
 
-j = Ultron()
+j = ARQ0N()
 print(j.ask("Explain quicksort in two sentences."))
 j.close()
 ```
@@ -236,7 +236,7 @@ print(result["turns"])         # number of agent turns
 For full control, use the `SystemBuilder`:
 
 ```python
-from ultron import SystemBuilder
+from arq0n import SystemBuilder
 
 system = (
     SystemBuilder()

@@ -19,14 +19,14 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 from unittest.mock import MagicMock
 
-from ultron.agents.channel_agent import ChannelAgent
-from ultron.agents.deep_research import DeepResearchAgent
-from ultron.channels._stubs import BaseChannel, ChannelMessage, ChannelStatus
-from ultron.connectors._stubs import Document
-from ultron.connectors.pipeline import IngestionPipeline
-from ultron.connectors.retriever import TwoStageRetriever
-from ultron.connectors.store import KnowledgeStore
-from ultron.tools.knowledge_search import KnowledgeSearchTool
+from arq0n.agents.channel_agent import ChannelAgent
+from arq0n.agents.deep_research import DeepResearchAgent
+from arq0n.channels._stubs import BaseChannel, ChannelMessage, ChannelStatus
+from arq0n.connectors._stubs import Document
+from arq0n.connectors.pipeline import IngestionPipeline
+from arq0n.connectors.retriever import TwoStageRetriever
+from arq0n.connectors.store import KnowledgeStore
+from arq0n.tools.knowledge_search import KnowledgeSearchTool
 
 # ---------------------------------------------------------------------------
 # FakeChannel helper
@@ -160,7 +160,7 @@ def _build_store_and_tool(
 
 def test_quick_query_inline_response(tmp_path: Path) -> None:
     """Quick query 'When is my next meeting?' receives an inline response
-    containing calendar info and NO openjarvis:// link.
+    containing calendar info and NO arq0n:// link.
     """
     # 1. Build populated store and search tool
     _store, ks_tool = _build_store_and_tool(tmp_path)
@@ -194,7 +194,7 @@ def test_quick_query_inline_response(tmp_path: Path) -> None:
     sent_content: str = channel._sent[0]["content"]
 
     # Response sent inline (no escalation link)
-    assert "openjarvis://" not in sent_content, (
+    assert "arq0n://" not in sent_content, (
         f"Quick query must NOT produce an escalation link, but got:\n{sent_content}"
     )
 
@@ -279,6 +279,6 @@ def test_deep_query_escalation_link(tmp_path: Path) -> None:
     sent_content: str = channel._sent[0]["content"]
 
     # Response contains the escalation link
-    assert "openjarvis://" in sent_content, (
+    assert "arq0n://" in sent_content, (
         f"Deep query must produce an escalation link, but got:\n{sent_content}"
     )

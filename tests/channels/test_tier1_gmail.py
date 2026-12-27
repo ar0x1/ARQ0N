@@ -9,10 +9,10 @@ from unittest.mock import MagicMock, patch
 import pytest
 
 from tests.channels.channel_test_helpers import make_common_channel_tests
-from ultron.channels._stubs import ChannelStatus
-from ultron.channels.gmail import GmailChannel
-from ultron.core.events import EventBus, EventType
-from ultron.core.registry import ChannelRegistry
+from arq0n.channels._stubs import ChannelStatus
+from arq0n.channels.gmail import GmailChannel
+from arq0n.core.events import EventBus, EventType
+from arq0n.core.registry import ChannelRegistry
 
 
 @pytest.fixture(autouse=True)
@@ -188,8 +188,8 @@ class TestLive:
 
         result = ch.send(
             recipient,
-            "Ultron Gmail channel test message",
-            metadata={"subject": "Ultron Test"},
+            "ARQ0N Gmail channel test message",
+            metadata={"subject": "ARQ0N Test"},
         )
         assert result is True
         ch.disconnect()

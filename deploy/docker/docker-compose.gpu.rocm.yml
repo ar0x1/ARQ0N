@@ -3,7 +3,7 @@
 version: "3.9"
 
 services:
-  ultron:
+  arq0n:
     build:
       context: ../..
       dockerfile: deploy/docker/Dockerfile.gpu.rocm

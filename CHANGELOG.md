@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to Ultron are documented in this file.
+All notable changes to ARQ0N are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
@@ -8,34 +8,43 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+**Full rebrand to ARQ0N.** The project, desktop and Android apps, CLI (`arq0n`),
+Python package, Rust crates (`arq0n-*`, `arq0n_rust`), Android identity
+(`com.arq0n.phone`), docs and icons now carry the ARQ0N name. Upstream
+OpenUltron/OpenJarvis attribution remains in `NOTICE` and the README credits.
+Existing installs under the old name and config paths are not migrated
+automatically.
+
 ### Added
 
-**Teach Ultron a task (Android).** Say "let me teach you to ...", do it once in any app,
-and Ultron repeats the same steps whenever you ask, without an AI. It stops when a button
+**Teach ARQ0N a task (Android).** Say "let me teach you to ...", do it once in any app,
+and ARQ0N repeats the same steps whenever you ask, without an AI. It stops when a button
 isn't there any more, asks before sending, buying or deleting, and never learns passwords.
 
-**Accessibility: ADHD mode.** Settings, then **Accessibility**. Ultron answers with
+**Accessibility: ADHD mode.** Settings, then **Accessibility**. ARQ0N answers with
 the next step first, in a few short sentences, one step at a time. Off by default.
 The switch is kept on the PC, so it also applies to the desktop voice and Telegram.
 
 **Vision mode.** Press **Vision mode** (under the core or the eye in the top bar) or
-say "Ultron, vision mode", and your webcam fills the HUD. Show Ultron anything and
+say "ARQ0N, vision mode", and your webcam fills the HUD. Show ARQ0N anything and
 ask: calories in your food, whether the chicken is cooked, how your makeup looks,
 what a product is and where it is cheapest. Each question sends one frame (never a
 video, never saved) to NVIDIA's free Nemotron VL model, with OpenRouter and your
-local model as backups, and the brain answers with its usual tools. When Ultron
+local model as backups, and the brain answers with its usual tools. When ARQ0N
 starts driving the PC (browser, apps, clicks), the camera shrinks to a small
 draggable window that stays on top, like a Teams call. Hand, face and body tracking
 (Google MediaPipe) is drawn over the video and runs on your PC in a sandboxed frame;
-hold up an open palm to make Ultron stop talking. "Exit vision mode" turns the
+hold up an open palm to make ARQ0N stop talking. "Exit vision mode" turns the
 camera off.
 
-**Android app** (`android/`). The Ultron HUD on your phone, on its own or linked to
+**Android app** (`android/`). The ARQ0N HUD on your phone, on its own or linked to
 your PC by QR code. Orb and humanoid looks, voice, and a camera mode with the back
 camera, the front one or both at once. Without the PC it answers with free NVIDIA,
 OpenRouter and Google keys, or offline with Google's Gemma on the phone. Claude and
 OpenAI keys work too, but only after you switch one on and accept that it costs money.
-Test APKs are on the [releases page](https://github.com/codeWithNitish01/OpenUltron/releases).
+Test APKs are on the [releases page](https://github.com/ar0x1/ARQ0N/releases).
 Up to 1.0.4 it also gained Pilot (taps, scrolls and types in your apps, and asks
 before it posts, sends, buys or deletes), instant commands that need no AI key,
 and weather, news, web search and memory without the PC.
@@ -46,14 +55,14 @@ default look of your choice, answers in the language you speak, and a quicker Pi
 just "movie time". Also "when I get home, …", which waits for "I'm home". Made of
 instant commands, so they need no AI key, internet or new permission.
 
-**Phone pairing on the PC** (`src/ultron/phone_link.py`). Settings → Phone →
-**Pair my phone** makes a pairing key in `~/.openjarvis/phone.key`. Requests
+**Phone pairing on the PC** (`src/arq0n/phone_link.py`). Settings → Phone →
+**Pair my phone** makes a pairing key in `~/.arq0n/phone.key`. Requests
 from off the PC are refused on every route unless they carry it, including ones
 relayed by `tailscale serve`. Pairing and unpairing work only on the PC itself.
 **Unpair all phones** locks every phone out at once.
 
-**Shared chat history** (`GET`/`POST /v1/ultron/history`). The PC and the phone
-both append each exchange to `~/.openjarvis/ultron_history.jsonl`, and the HUD
+**Shared chat history** (`GET`/`POST /v1/arq0n/history`). The PC and the phone
+both append each exchange to `~/.arq0n/arq0n_history.jsonl`, and the HUD
 opens where you left off. Each line has an id, so a retried upload is stored
 once.
 
@@ -71,7 +80,7 @@ once.
 
 ### Added
 
-**Neural orb (v3) in the voice HUD** — the core of Ultron's voice mode is now a
+**Neural orb (v3) in the voice HUD** — the core of ARQ0N's voice mode is now a
 live red dust cloud drawn with WebGL2 (`frontend/src/lib/neuralOrb.ts`). It
 kneads when idle, ripples with your voice, folds into curling sheets as it
 thinks (easy, normal, hard), locks into two counter-rotating rings while a
@@ -79,7 +88,7 @@ tool runs, pulses its synapses as it speaks, flushes amber on the wake word and
 when a task is done, and loosens into glitching wisps on an error. It eases
 between states instead of snapping. Browsers without WebGL2 keep the classic
 filament web, and Settings → Core can switch back to it. The brain's
-`/v1/ultron/reply/stream` sends thinking-effort and tool-use status frames
+`/v1/arq0n/reply/stream` sends thinking-effort and tool-use status frames
 when the request sets `"events": true`; other callers get plain text as before.
 
 **Apple Foundation Models (AFM 3)** — a new in-process `afm` engine drives
@@ -87,7 +96,7 @@ Apple's `apple-fm-sdk` directly, with no HTTP hop and no second process whose
 CPU draw would land inside the same energy measurement window. Install with
 `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer uv sync --extra afm`
 (the SDK compiles Swift bindings, so a full Xcode is required), then
-`ultron ask --engine afm --model afm-3-core "..."`. Requires an Apple Silicon
+`arq0n ask --engine afm --model afm-3-core "..."`. Requires an Apple Silicon
 Mac on macOS 26+ with Apple Intelligence enabled.
 
 Token counts are real, via `SystemLanguageModel.token_count` (added in SDK
@@ -126,7 +135,7 @@ on an M1 Pro, one generation drew 0.98 J on the ANE against 0.014 J on the
 GPU rail — 70x — where an MLX matmul on the same machine drew 8.99 J on the
 GPU and nothing on the ANE.
 
-**Vision input for `ultron ask`** — attach images to a query with
+**Vision input for `arq0n ask`** — attach images to a query with
 `-i`/`--image` (repeatable) or capture the current screen with
 `-S`/`--screen`, for vision-capable models such as `gemma3:4b`. Images flow
 through `Message.images` into Ollama's `/api/chat` `images` field; text-only
@@ -134,7 +143,7 @@ requests are unaffected. A privacy guard warns before any image is sent to a
 non-local engine, and the security guardrail now preserves images when it
 sanitizes a flagged prompt. Screen capture uses the built-in Windows .NET
 stack with `mss`/`Pillow` fallbacks on other platforms. Adds the
-`ULTRON_NUM_CTX` environment variable to tune the Ollama context window
+`ARQ0N_NUM_CTX` environment variable to tune the Ollama context window
 (default `16384`).
 
 ### Fixed
@@ -151,7 +160,7 @@ its fact. Readers now take the same lock as writers.
 
 **Two tests that could not pass on Windows.** The notarization preflight tests
 ran WSL's `bash` and decoded its output as cp1252; the tool-timeout test's 3 s
-limit also counted a cold `import ultron`.
+limit also counted a cold `import arq0n`.
 
 **Apple Silicon energy was never measured, only modelled.**
 `telemetry/energy_apple.py` imported `AppleSiliconMonitor` from
@@ -160,7 +169,7 @@ raised on every machine, so the CPU-time fallback -- `wall_clock x TDP x 0.60`
 split by four hardcoded ratios -- was the only path that ever ran. It read no
 counters and no utilization, so a ten-second sleep and a ten-second generation
 produced identical joules, and every Apple Silicon figure in the telemetry DB,
-eval traces and `ultron bench` came from it. Renaming the import would not
+eval traces and `arq0n bench` came from it. Renaming the import would not
 have helped: `zeus.device.soc` landed on zeus master after the last zeus
 release, so no published `zeus-ml` contains it, and `zeus-ml` has no `apple`
 extra either. `energy-apple` now installs `zeus-apple-silicon`, the IOReport
@@ -191,7 +200,7 @@ the session's `instructions` rather than being prefixed onto the prompt as
 prompt-token count.
 
 **`scripts/setup-energy-monitor.sh` did not exist**, though
-`ultron bench --setup-energy` built a path to it and offered to run it -- so
+`arq0n bench --setup-energy` built a path to it and offered to run it -- so
 the offer silently did nothing.
 
 ### Security
@@ -204,26 +213,26 @@ credential safe for WebSocket protocol syntax and does not encrypt it, so use
 `wss://` for remote connections.
 
 The former `?token=<key>` WebSocket authentication path is no longer accepted.
-Custom browser clients must migrate to the `ultron.auth.v1` subprotocol
+Custom browser clients must migrate to the `arq0n.auth.v1` subprotocol
 format documented in the API server guide.
 
 ## [1.0.2] - 2026-05-24
 
 A patch release that fixes a packaging bug which broke the v1.0.1
 wheel on PyPI, silences a noisy startup warning, restores a working
-install path while `openjarvis.ai` is down, improves desktop
+install path while `arq0n.ai` is down, improves desktop
 first-boot diagnostics on Windows, and ships the RAM-detection fix
 for Windows that missed the v1.0.1 cutoff.
 
 ### Fixed
 
-**`openjarvis/traces/` missing from the v1.0.1 PyPI wheel** (#372).
+**`arq0n/traces/` missing from the v1.0.1 PyPI wheel** (#372).
 The `.gitignore` carried an unanchored `traces/` pattern, which
 hatchling honored at wheel-build time and matched the runtime module
-`src/ultron/traces/` — silently dropping the whole package. Every
-fresh `pip install openjarvis==1.0.1` then failed at import with
-`ModuleNotFoundError: No module named 'ultron.traces'` on the
-first `ultron ask`, learning, or server call. Anchored the pattern to
+`src/arq0n/traces/` — silently dropping the whole package. Every
+fresh `pip install arq0n==1.0.1` then failed at import with
+`ModuleNotFoundError: No module named 'arq0n.traces'` on the
+first `arq0n ask`, learning, or server call. Anchored the pattern to
 `/traces/`. Verified: a clean `uv build` now produces a wheel
 containing all four `traces/` files.
 
@@ -236,7 +245,7 @@ transitively.
 
 **Windows RAM detection returning `0.0 GB`** (#373). The Windows
 branch of `_total_ram_gb()` (via `GlobalMemoryStatusEx`) landed after
-the v1.0.1 cutoff, so v1.0.1 users still saw `0.0 GB` from `ultron
+the v1.0.1 cutoff, so v1.0.1 users still saw `0.0 GB` from `arq0n
 init`. Now shipping in the wheel. A new `windows-latest` CI job runs
 the real `GlobalMemoryStatusEx` path on every PR as a regression
 guard.
@@ -252,11 +261,11 @@ logic is covered by unit tests.
 ### Changed
 
 **Install URL moved to GitHub Pages** (#337, #352). The documented
-`openjarvis.ai/install.sh` URL was failing with `sslv3 alert
+`arq0n.ai/install.sh` URL was failing with `sslv3 alert
 handshake failure` (the domain is community-operated and had a broken
 TLS config). The canonical installer is now served from the
 project-controlled GitHub Pages site at
-`https://codeWithNitish01.github.io/OpenUltron/install.sh`, generated from
+`https://ar0x1.github.io/ARQ0N/install.sh`, generated from
 the same `scripts/install/install.sh` at docs-build time. The README
 also documents the WSL2 path for Windows and the `uv` prerequisite
 for the desktop binary, and the installer bails early with a clear
@@ -283,9 +292,9 @@ PyPI and isn't a properly-packaged Python project as of v1.0.1) —
 see `docs/learning/ace.md` for the install path and trace-adapter
 behavior.
 
-**`ultron self-update`** subcommand. Detects how Ultron was
+**`arq0n self-update`** subcommand. Detects how ARQ0N was
 installed (pip, uv tool, editable git checkout) by inspecting
-`ultron.__file__`, then runs the right upgrade command. Supports
+`arq0n.__file__`, then runs the right upgrade command. Supports
 `--check` (print the command without running) and `-y` (skip the
 confirmation prompt). The post-command "new version available" hint
 now points users at this command instead of guessing at the right
@@ -300,9 +309,9 @@ installed desktop app would never check. Both are now fixed; the app
 polls `releases/download/desktop-latest/latest.json` every 30 minutes
 and signature-verifies downloads against the minisign pubkey baked
 into the app. Full flow, key-rotation runbook, and dev escape hatch
-(`OPENJARVIS_NO_UPDATER=1`) documented in `docs/desktop-auto-update.md`.
+(`ARQ0N_NO_UPDATER=1`) documented in `docs/desktop-auto-update.md`.
 
-**Analytics env-var opt-out** (`DO_NOT_TRACK`, `OPENJARVIS_NO_ANALYTICS`).
+**Analytics env-var opt-out** (`DO_NOT_TRACK`, `ARQ0N_NO_ANALYTICS`).
 Tanvir's analytics module (#351) only respected the
 `[analytics] enabled` config-file setting. Both env vars are now
 honored in `is_analytics_enabled()` and in the install.sh beacon
@@ -319,7 +328,7 @@ correct for editable installs). Now fires on every interactive
 command (`doctor`, `init`, `quickstart`, `model`, `agents`, `skill`,
 `memory`, `bench`, `telemetry`, `config`, `eval`, `optimize`, plus
 the original three) and uses install-detection to print the right
-upgrade command. Honors `ULTRON_NO_UPDATE_CHECK=1` and `CI=true` to
+upgrade command. Honors `ARQ0N_NO_UPDATE_CHECK=1` and `CI=true` to
 stay silent in automation.
 
 **Desktop app version bumped 0.1.0 → 1.0.1** across
@@ -334,9 +343,9 @@ compare against.
   short-circuits on env opt-out before checking the config. Callers
   that want the raw "is the config flag set" semantic should read
   `cfg.enabled` directly.
-- **Editable-git users running `ultron self-update`** get the
+- **Editable-git users running `arq0n self-update`** get the
   detected `git pull && uv sync` command pointed at their actual
-  checkout, not `~/Ultron`. If you'd come to rely on the
+  checkout, not `~/ARQ0N`. If you'd come to rely on the
   hardcoded path, update your muscle memory.
 
 ## [1.0.0] - 2026-05-15
@@ -345,14 +354,14 @@ The five-primitive architecture (Intelligence, Engine, Agents,
 Tools & Memory, Learning) is now stable, with efficiency and
 on-device learning as first-class capabilities alongside accuracy.
 Companion blog post:
-[From Minions to OpenJarvis: A Retrospective on Two Years in Local AI](https://hazyresearch.stanford.edu/blog/2026-05-19-minions-to-openjarvis-retrospective).
+[From Minions to ARQ0N: A Retrospective on Two Years in Local AI](https://hazyresearch.stanford.edu/blog/2026-05-19-minions-to-arq0n-retrospective).
 
 ### Highlights
 
 **Five composable primitives.** Intelligence, Engine, Agents, Tools & Memory,
 and Learning each sit behind a single typed interface — any slot is
 substitutable without touching the rest. The composition layer is
-`UltronSystem` in `src/ultron/system.py`, driven by a TOML config.
+`ARQ0NSystem` in `src/arq0n/system.py`, driven by a TOML config.
 
 **Built-in agents across three execution modes.** Eight agents spanning a
 single-turn chat baseline, a deep-research agent with inline citations,
@@ -361,7 +370,7 @@ for long-horizon workflows. Execution modes cover on-demand, scheduled,
 and continuous.
 
 **Starter presets.** Eight preset configs installable via
-`ultron init --preset <name>` bundle an agent with a hardware-appropriate
+`arq0n init --preset <name>` bundle an agent with a hardware-appropriate
 engine, connectors, and tools. Variants cover Apple Silicon, Linux GPU
 servers, and CPU-only laptops, plus a quickstart for LLM-guided spec search.
 
@@ -373,20 +382,20 @@ in `engine/_discovery.py` picks a sensible default per host.
 ### Added — hybrid local-cloud capabilities
 
 **Per-query routing via a query-complexity analyzer**
-(`src/ultron/learning/routing/complexity.py`). Produces a 0.0–1.0
+(`src/arq0n/learning/routing/complexity.py`). Produces a 0.0–1.0
 complexity score with code/math/reasoning signals and a suggested token
 budget, populating `RoutingContext` so easy queries stay local and only
 queries that need frontier capability escalate.
 
-**LLM-guided spec search** (`src/ultron/learning/spec_search/`).
+**LLM-guided spec search** (`src/arq0n/learning/spec_search/`).
 `SpecSearchOrchestrator` wires diagnose → plan → execute → gate into a
 single learning session: a frontier model reads traces, proposes
 coordinated edits across all five primitives, and a held-out benchmark
 gate (`gate/benchmark_gate.py`, `gate/regression.py`, `gate/cold_start.py`)
 accepts only non-regressing edits. Ships with the `spec-search-quickstart`
-preset and a runnable tutorial at `examples/ultron/spec_search_quickstart.py`.
+preset and a runnable tutorial at `examples/arq0n/spec_search_quickstart.py`.
 
-**Six hybrid coordination paradigms** in `src/ultron/agents/hybrid/`.
+**Six hybrid coordination paradigms** in `src/arq0n/agents/hybrid/`.
 Each paradigm pairs a local student with a frontier cloud teacher under
 a different orchestration shape, as `LocalCloudAgent` subclasses:
 
@@ -397,7 +406,7 @@ a different orchestration shape, as `LocalCloudAgent` subclasses:
 - `skillorchestra` — per-query router across local skills
 - `toolorchestra` — RL'd local model with a tool pool
 
-A runner CLI (`python -m ultron.agents.hybrid.runner --cell <name>`)
+A runner CLI (`python -m arq0n.agents.hybrid.runner --cell <name>`)
 and a 35-cell experiment registry (one TOML per method × benchmark ×
 model triple) let researchers run, score, and compare these on equal
 footing. Includes a Modal-backed SWE-bench-Verified harness scorer
@@ -458,28 +467,28 @@ existing 30+ benchmark suite.
   - `ToolTranslator` for external tool name translation (Bash -> shell_exec, Read -> file_read, etc.)
   - Source resolvers: `HermesResolver`, `OpenClawResolver`, `GitHubResolver`
   - `SkillImporter` with provenance tracking (`.source` metadata files), optional script import
-  - Sourced subdirectory layout (`~/.openjarvis/skills/<source>/<name>/`)
+  - Sourced subdirectory layout (`~/.arq0n/skills/<source>/<name>/`)
 
 - **Skills learning loop** — trace tagging, pattern discovery, DSPy/GEPA optimization.
   - Trace metadata tagging: `skill`, `skill_source`, `skill_kind` flow through ToolExecutor -> TraceCollector -> TraceStep
   - `SkillDiscovery` wired into `SkillManager.discover_from_traces()` with kebab name normalization
   - `SkillOptimizer` — per-skill DSPy/GEPA wrapper that buckets traces and writes sidecar overlays
-  - `SkillOverlay` — sidecar storage at `~/.openjarvis/learning/skills/<name>/optimized.toml`
+  - `SkillOverlay` — sidecar storage at `~/.arq0n/learning/skills/<name>/optimized.toml`
   - `SkillManager._load_overlays()` applies optimized descriptions + few-shot examples at discovery time
   - `LearningOrchestrator._maybe_optimize_skills()` — opt-in auto-trigger
 
 - **Skills benchmark harness** — 4-condition PinchBench evaluation.
   - I3 fix: `skill_few_shot_examples` wired through SystemBuilder -> `_run_agent` -> `ToolUsingAgent` -> `native_react.REACT_SYSTEM_PROMPT`
   - `SkillBenchmarkRunner` — 4-condition x N-seed x M-task sweep with markdown report
-  - `UltronAgentBackend` accepts `skills_enabled` and `overlay_dir` kwargs
+  - `ARQ0NAgentBackend` accepts `skills_enabled` and `overlay_dir` kwargs
   - Conditions: `no_skills`, `skills_on`, `skills_optimized_dspy`, `skills_optimized_gepa`
 
 - **CLI commands:**
-  - `ultron skill list` / `info` / `run` / `install` / `sync` / `sources` / `update` / `remove` / `search`
-  - `ultron skill discover` — mine traces for recurring tool patterns
-  - `ultron skill show-overlay` — inspect optimization output
-  - `ultron optimize skills` — run DSPy/GEPA per-skill optimization
-  - `ultron bench skills` — run the PinchBench skills benchmark
+  - `arq0n skill list` / `info` / `run` / `install` / `sync` / `sources` / `update` / `remove` / `search`
+  - `arq0n skill discover` — mine traces for recurring tool patterns
+  - `arq0n skill show-overlay` — inspect optimization output
+  - `arq0n optimize skills` — run DSPy/GEPA per-skill optimization
+  - `arq0n bench skills` — run the PinchBench skills benchmark
 
 - **Agent prompt improvement:**
   - `native_react.REACT_SYSTEM_PROMPT` now includes "Using Skills" guidance that teaches agents to distinguish executable vs. instructional skill responses
@@ -500,14 +509,14 @@ existing 30+ benchmark suite.
 
 ### Examples & Tutorials
 
-- `examples/ultron/spec_search_quickstart.py` — runnable end-to-end
+- `examples/arq0n/spec_search_quickstart.py` — runnable end-to-end
   LLM-guided spec search session.
 - `docs/user-guide/llm-guided-spec-search.md` — paper-aligned user guide.
 - `docs/architecture/learning.md` — Learning primitive deep-dive covering
   routing, spec search, optimizers, and the orchestrator.
 - `docs/tutorials/` — code-companion, deep-research, messaging-hub,
   scheduled-ops, and skills-workflow walkthroughs.
-- `src/ultron/agents/hybrid/registry/*.toml` — 35-cell registry of
+- `src/arq0n/agents/hybrid/registry/*.toml` — 35-cell registry of
   paradigm × benchmark × model experiments.
 
 ### Migration from 0.x
@@ -515,8 +524,8 @@ existing 30+ benchmark suite.
 - **`learning/distillation/` is now `learning/spec_search/`.** The
   subsystem was renamed to match the LLM-guided spec search semantics
   documented in the companion paper. Update any imports
-  (`from ultron.learning.distillation.*` →
-  `from ultron.learning.spec_search.*`). The `ultron distillation`
+  (`from arq0n.learning.distillation.*` →
+  `from arq0n.learning.spec_search.*`). The `arq0n distillation`
   CLI command is removed; use `spec_search`-prefixed config keys instead.
 - **`_third_party.toml` no longer ships default paths.** Set
   `HERMES_AGENT_PATH` and `OPENCLAW_PATH` env vars to point at your
@@ -524,7 +533,7 @@ existing 30+ benchmark suite.
   missing or empty paths now raise `ThirdPartyNotFoundError` with an
   actionable hint.
 - **Engine `generate_full` return shape extended.**
-  `UltronAgentBackend.generate_full` and `UltronDirectBackend.generate_full`
+  `ARQ0NAgentBackend.generate_full` and `ARQ0NDirectBackend.generate_full`
   now return the spec §6.2 extended fields (`energy_joules`,
   `peak_power_w`, `tool_calls`, `turn_count`, `framework`,
   `framework_commit`, `error`). Existing callers that didn't read these
@@ -535,7 +544,7 @@ existing 30+ benchmark suite.
 - **Trace metadata flow** — `ToolResult.metadata` now propagates through `TOOL_CALL_END` event to `TraceStep.metadata` (was silently dropped at the event-bus boundary).
 - **TaintSet JSON serialization** — `ToolExecutor._json_safe_metadata()` filters non-JSON-serializable values (like `TaintSet`) from event payloads before they reach `TraceStore`.
 - **Non-dict YAML frontmatter** — source resolvers handle `yaml.safe_load()` returning a string instead of a dict (discovered on real OpenClaw imports).
-- **OpenClaw category/name queries** — `ultron skill install openclaw:owner/slug` now correctly splits into category + name match.
+- **OpenClaw category/name queries** — `arq0n skill install openclaw:owner/slug` now correctly splits into category + name match.
 - **SkillDiscovery trace compatibility** — `_extract_tool_sequence` reads from `step.input["tool"]` (the actual `TraceStep` format), not the nonexistent `step.tool_name` attribute.
 - **LearningOrchestrator skill trigger** — `_maybe_optimize_skills` runs BEFORE the SFT-data short-circuit (skills are tagged via trace metadata, not mined as SFT pairs).
 - **PinchBenchScorer constructor** — `SkillBenchmarkRunner` constructs `PinchBenchScorer(judge_backend, model)` instead of no-args.

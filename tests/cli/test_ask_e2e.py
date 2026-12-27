@@ -1,4 +1,4 @@
-"""End-to-end tests for ``ultron ask``."""
+"""End-to-end tests for ``arq0n ask``."""
 
 from __future__ import annotations
 
@@ -10,11 +10,11 @@ from unittest import mock
 
 from click.testing import CliRunner
 
-from ultron.cli import cli
-from ultron.core.config import UltronConfig
+from arq0n.cli import cli
+from arq0n.core.config import ARQ0NConfig
 
 # Import the actual module (not the Click command attribute)
-_ask_mod = importlib.import_module("ultron.cli.ask")
+_ask_mod = importlib.import_module("arq0n.cli.ask")
 
 
 def _mock_engine_response():
@@ -34,15 +34,15 @@ def _mock_engine_response():
 def _patch_ask(monkeypatch, tmp_path, *, engine_result=None, no_engine=False):
     """Set up common mocks for ask tests."""
     # Re-register SimpleAgent after the autouse `_clean_registries` conftest
-    # fixture clears it. ``UltronConfig().agent.default_agent`` defaults to
-    # ``"simple"``, so ``ultron ask "..."`` (no --agent) routes through it.
-    from ultron.agents.simple import SimpleAgent
-    from ultron.core.registry import AgentRegistry
+    # fixture clears it. ``ARQ0NConfig().agent.default_agent`` defaults to
+    # ``"simple"``, so ``arq0n ask "..."`` (no --agent) routes through it.
+    from arq0n.agents.simple import SimpleAgent
+    from arq0n.core.registry import AgentRegistry
 
     if not AgentRegistry.contains("simple"):
         AgentRegistry.register_value("simple", SimpleAgent)
 
-    cfg = UltronConfig()
+    cfg = ARQ0NConfig()
     cfg.telemetry.db_path = str(tmp_path / "telemetry.db")
     cfg.traces.enabled = False
 
@@ -94,10 +94,10 @@ class TestAskCommand:
         _patch_ask(monkeypatch, tmp_path)
         cfg = _ask_mod.load_config()
 
-        # A startup warning (e.g. missing openjarvis_rust) goes to stderr and
+        # A startup warning (e.g. missing arq0n_rust) goes to stderr and
         # must not end up in the JSON on stdout (#1115).
         def _load_config_with_warning():
-            logging.getLogger("ultron.security").warning(
+            logging.getLogger("arq0n.security").warning(
                 "Failed to set up rate limiter"
             )
             return cfg

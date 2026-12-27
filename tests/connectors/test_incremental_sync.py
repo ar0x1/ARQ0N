@@ -8,10 +8,10 @@ from typing import Iterator, List, Optional
 
 import pytest
 
-from ultron.connectors._stubs import BaseConnector, Document, SyncStatus
-from ultron.connectors.pipeline import IngestionPipeline
-from ultron.connectors.store import KnowledgeStore
-from ultron.connectors.sync_engine import SyncEngine
+from arq0n.connectors._stubs import BaseConnector, Document, SyncStatus
+from arq0n.connectors.pipeline import IngestionPipeline
+from arq0n.connectors.store import KnowledgeStore
+from arq0n.connectors.sync_engine import SyncEngine
 
 # ---------------------------------------------------------------------------
 # TimestampConnector — records the `since` value it receives

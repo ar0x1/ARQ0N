@@ -7,7 +7,7 @@ import types
 import pytest
 
 from tests.desktop_fakes import fake_desktop_control
-from ultron.server import pilot_mode as p
+from arq0n.server import pilot_mode as p
 
 
 def test_parse_commands():
@@ -24,14 +24,14 @@ def test_parse_commands():
     [
         "open Calculator",
         "Open Calculator and add 12 and 30",
-        "Ultron, open my browser",
+        "ARQ0N, open my browser",
         "can you click Save",
         "could you scroll down",
         "please press enter",
         "go to github.com",
         "type hello",
         "minimize this window",
-        "ultron scroll up",
+        "arq0n scroll up",
         "show me the receipts",  # not a question shape, so Pilot takes it
     ],
 )
@@ -63,11 +63,11 @@ def test_polite_filler_is_stripped_however_much_of_it_there_is():
     assert p.is_a_request("please just kindly open Notepad") is True
 
 
-def test_ultron_alone_wakes_it():
-    """The old project name is gone from _WAKE: "ultron" is the whole wake word."""
-    assert p._WAKE.sub("", "ultron what's on my screen?") == "what's on my screen?"
-    assert p._WAKE.sub("", "Hey Ultron, open Notepad") == "open Notepad"
-    assert p.is_a_request("ultron what's on my screen?") is False
+def test_arq0n_alone_wakes_it():
+    """The old project name is gone from _WAKE: "arq0n" is the whole wake word."""
+    assert p._WAKE.sub("", "arq0n what's on my screen?") == "what's on my screen?"
+    assert p._WAKE.sub("", "Hey ARQ0N, open Notepad") == "open Notepad"
+    assert p.is_a_request("arq0n what's on my screen?") is False
 
 
 @pytest.mark.parametrize(
@@ -80,13 +80,13 @@ def test_ultron_alone_wakes_it():
         "how do I delete a row",
         "why did that fail",
         "how are you",
-        "Ultron, what's on my screen?",
+        "ARQ0N, what's on my screen?",
         "is the calculator open?",
         "are you there",
         "do you see me",
         "did you hear that",
         "was that you",
-        "ultron, are you there?",
+        "arq0n, are you there?",
     ],
 )
 def test_a_question_is_not_a_request(said):
@@ -150,16 +150,16 @@ def test_runs_each_line_and_looks_again_after_open(monkeypatch):
 
 
 def test_a_risky_click_waits_for_yes(monkeypatch):
-    from ultron.server import ultron_brain
+    from arq0n.server import arq0n_brain
 
-    ultron_brain._DRAFTS["t"] = {"kind": "pc", "say": "Say yes to click Delete."}
+    arq0n_brain._DRAFTS["t"] = {"kind": "pc", "say": "Say yes to click Delete."}
     calls, run_tool = _setup(
         monkeypatch,
         ["click #4\n"],
         {"desktop_click": "Prepared but NOT done yet; the user must confirm."},
     )
     assert list(p.run("t", "delete it", run_tool)) == ["Say yes to click Delete."]
-    ultron_brain._DRAFTS.clear()
+    arq0n_brain._DRAFTS.clear()
 
 
 def test_websites_open_in_the_browser(monkeypatch):
@@ -286,16 +286,16 @@ def test_a_risky_name_waits_for_yes_instead_of_opening_a_site(monkeypatch):
         [],
         {"desktop_click": "Prepared but NOT done yet; the user must confirm."},
     )
-    from ultron.server import ultron_brain
+    from arq0n.server import arq0n_brain
 
-    ultron_brain._DRAFTS["t"] = {
+    arq0n_brain._DRAFTS["t"] = {
         "kind": "pc",
         "say": "I'm about to click “install.ts”.",
     }
     try:
         said = list(p.run("t", "go to install.ts", run_tool))
     finally:
-        ultron_brain._DRAFTS.pop("t", None)
+        arq0n_brain._DRAFTS.pop("t", None)
 
     assert said == ["I'm about to click “install.ts”."]
     assert not [c for c in calls if c[0] == "open_website"]
@@ -367,7 +367,7 @@ def test_the_model_sees_names_not_numbers():
 
 
 def test_open_reuses_an_open_app_and_tab(monkeypatch):
-    from ultron.server import pc_control
+    from arq0n.server import pc_control
 
     focused = []
     monkeypatch.setattr(
@@ -375,7 +375,7 @@ def test_open_reuses_an_open_app_and_tab(monkeypatch):
     )
     monkeypatch.setitem(
         sys.modules,
-        "ultron.server.desktop_control",
+        "arq0n.server.desktop_control",
         types.SimpleNamespace(focus=focused.append),
     )
     out = pc_control.run("open_app", {"name": "Calculator"}, "open calculator")
@@ -418,7 +418,7 @@ def test_no_command_is_never_reported_as_done(monkeypatch):
 
 
 def test_open_app_understands_edge_browser(monkeypatch):
-    from ultron.server import pc_control
+    from arq0n.server import pc_control
 
     asked = []
     monkeypatch.setattr(pc_control, "_running", lambda app: asked.append(app))
@@ -446,12 +446,12 @@ def test_a_quote_that_never_closes_types_nothing():
 
 
 def test_says_why_the_brain_failed(monkeypatch):
-    from ultron.server import ultron_brain
+    from arq0n.server import arq0n_brain
 
     _, run_tool = _setup(monkeypatch, [])
 
     def no_brain(msgs):
-        raise ultron_brain._NoBrain("My AI key is missing.")
+        raise arq0n_brain._NoBrain("My AI key is missing.")
         yield  # pragma: no cover
 
     monkeypatch.setattr(p, "_stream", no_brain)

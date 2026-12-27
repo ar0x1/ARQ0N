@@ -1,8 +1,8 @@
-"""Tests for ToolTranslator — translate external tool names to Ultron."""
+"""Tests for ToolTranslator — translate external tool names to ARQ0N."""
 
 from __future__ import annotations
 
-from ultron.skills.tool_translator import TOOL_TRANSLATION, ToolTranslator
+from arq0n.skills.tool_translator import TOOL_TRANSLATION, ToolTranslator
 
 
 class TestTranslationTable:

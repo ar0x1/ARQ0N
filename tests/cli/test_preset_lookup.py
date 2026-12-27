@@ -1,8 +1,8 @@
-"""``ultron init --preset`` must find presets in installed wheels and checkouts.
+"""``arq0n init --preset`` must find presets in installed wheels and checkouts.
 
-The presets are not part of the ``openjarvis`` package in the source tree, so
-the wheel bundles a copy at ``ultron/presets/``. Before that, an installed
-``ultron init --preset <name>`` always failed with "Preset not found" because
+The presets are not part of the ``arq0n`` package in the source tree, so
+the wheel bundles a copy at ``arq0n/presets/``. Before that, an installed
+``arq0n init --preset <name>`` always failed with "Preset not found" because
 the lookup only knew the source-tree location.
 """
 
@@ -15,7 +15,7 @@ import click
 import pytest
 from click.testing import CliRunner
 
-from ultron.cli import _presets, cli
+from arq0n.cli import _presets, cli
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
@@ -38,7 +38,7 @@ def _preset_choices() -> list[str]:
         if param.name == "preset":
             assert isinstance(param.type, click.Choice)
             return list(param.type.choices)
-    raise AssertionError("ultron init has no --preset option")
+    raise AssertionError("arq0n init has no --preset option")
 
 
 def test_packaged_copy_wins_over_source_tree(
@@ -94,11 +94,11 @@ def test_init_lists_every_search_path_when_preset_is_missing(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     _redirect(monkeypatch, tmp_path / "pkg", tmp_path / "src")
-    config_dir = tmp_path / ".openjarvis"
+    config_dir = tmp_path / ".arq0n"
     with (
-        mock.patch("ultron.cli.init_cmd.DEFAULT_CONFIG_DIR", config_dir),
+        mock.patch("arq0n.cli.init_cmd.DEFAULT_CONFIG_DIR", config_dir),
         mock.patch(
-            "ultron.cli.init_cmd.DEFAULT_CONFIG_PATH", config_dir / "config.toml"
+            "arq0n.cli.init_cmd.DEFAULT_CONFIG_PATH", config_dir / "config.toml"
         ),
     ):
         result = CliRunner().invoke(cli, ["init", "--preset", "chat-simple"])
@@ -125,4 +125,4 @@ def test_wheel_bundles_presets_inside_the_package() -> None:
     data = tomllib.loads(pyproject.read_text(encoding="utf-8"))
     force_include = data["tool"]["hatch"]["build"]["targets"]["wheel"]["force-include"]
 
-    assert force_include.get("configs/ultron/examples") == "ultron/presets"
+    assert force_include.get("configs/arq0n/examples") == "arq0n/presets"
