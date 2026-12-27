@@ -103,8 +103,8 @@ jobs:
       - name: Surface APK build log on failure
         if: failure()
         run: |
-          echo "::error::--- APK build log (tail) ---"
-          tail -n 100 "$RUNNER_TEMP/apk-build.log" | while IFS= read -r line; do echo "::error::$line"; done
+          echo "::error::--- APK build log: error context ---"
+          grep -n -i -B2 -A4 'panicked\|message:\|error(\[\|:)' "$RUNNER_TEMP/apk-build.log" | head -40 | while IFS= read -r line; do echo "::error::$line"; done
 
       - name: Upload APK
         uses: actions/upload-artifact@v7
