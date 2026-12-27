@@ -1815,8 +1815,8 @@ export function ARQ0NPage() {
       <div className="jv-grid" aria-hidden />
       {/* Credit on every launch and in every screen recording */}
       <div className="jv-splash" aria-hidden>
-        <div className="jv-brand">U·L·T·R·O·N</div>
-        <div className="jv-sub">ARQ0N · by Nitish</div>
+        <div className="jv-brand">A·R·Q·0·N</div>
+        <div className="jv-sub">ARQ0N · by ar0x</div>
         <div className="jv-sub jv-url">{REPO}</div>
       </div>
 
@@ -1889,7 +1889,7 @@ export function ARQ0NPage() {
       <>
       <header className="jv-top">
         <div>
-          <div className="jv-brand">U·L·T·R·O·N</div>
+          <div className="jv-brand">A·R·Q·0·N</div>
           <div className="jv-sub">
             {link === 'pc' ? 'Neural interface · online' : link === 'synced' ? 'Phone · linked to PC' : 'Phone · standalone'}
           </div>
