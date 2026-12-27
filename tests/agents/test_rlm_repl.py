@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from ultron.agents.rlm_repl import RLMRepl
+from arq0n.agents.rlm_repl import RLMRepl
 
 
 class TestRLMReplBasics:

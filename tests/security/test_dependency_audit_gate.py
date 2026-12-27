@@ -233,7 +233,7 @@ def test_missing_package_source_is_an_audit_error(tmp_path):
 def test_only_own_editable_project_is_excluded(tmp_path):
     path = tmp_path / "uv.lock"
     path.write_text(
-        '[[package]]\nname="openjarvis"\nsource={editable="."}\n'
+        '[[package]]\nname="arq0n"\nsource={editable="."}\n'
         '[[package]]\nname="example"\nversion="1.2.3"\nsource={registry="https://pypi.org/simple"}\n'
     )
     assert gate.lock_packages(path, "uv.lock") == [
@@ -254,15 +254,15 @@ def test_empty_lock_cannot_pass(tmp_path):
 def test_own_native_project_is_covered_by_the_separate_rust_audit(tmp_path):
     path = tmp_path / "uv.lock"
     path.write_text(
-        '[[package]]\nname="openjarvis-rust"\n'
-        'source={directory="rust/crates/ultron-python"}\n'
+        '[[package]]\nname="arq0n-rust"\n'
+        'source={directory="rust/crates/arq0n-python"}\n'
         '[[package]]\nname="example"\nversion="1.2.3"\n'
         'source={registry="https://pypi.org/simple"}\n'
     )
     assert gate.lock_packages(path, "uv.lock") == [
         {"name": "example", "version": "1.2.3"}
     ]
-    path.write_text(path.read_text().replace("rust/crates/ultron-python", "elsewhere"))
+    path.write_text(path.read_text().replace("rust/crates/arq0n-python", "elsewhere"))
     with pytest.raises(gate.AuditError, match="Unreviewed"):
         gate.lock_packages(path, "uv.lock")
 

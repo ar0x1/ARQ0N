@@ -12,29 +12,29 @@ from unittest.mock import MagicMock
 
 import pytest
 
-# Set BEFORE importing ultron.core.config: DEFAULT_CONFIG_DIR /
+# Set BEFORE importing arq0n.core.config: DEFAULT_CONFIG_DIR /
 # DEFAULT_CONFIG_PATH are resolved once at import time (the install-script
-# model, where OPENJARVIS_HOME is set before the process starts). Without
-# this, the very first import of ultron.core.config in the session --
+# model, where ARQ0N_HOME is set before the process starts). Without
+# this, the very first import of arq0n.core.config in the session --
 # this file imports it below, and it's transitively imported by nearly
 # everything -- permanently binds those constants (and the ~45 modules that
-# reference them) to the developer's real ~/.openjarvis for the rest of the
+# reference them) to the developer's real ~/.arq0n for the rest of the
 # run, so tests touching e.g. AgentConfigEvolver or LearningOrchestrator
 # read/write real files under the developer's home directory (#787).
 _MISSING = object()
-_ORIGINAL_OPENJARVIS_HOME = os.environ.get("OPENJARVIS_HOME", _MISSING)
-_ORIGINAL_OPENJARVIS_CONFIG = os.environ.get("OPENJARVIS_CONFIG", _MISSING)
-_TEST_HOME = Path(tempfile.mkdtemp(prefix="openjarvis-test-home-"))
+_ORIGINAL_ARQ0N_HOME = os.environ.get("ARQ0N_HOME", _MISSING)
+_ORIGINAL_ARQ0N_CONFIG = os.environ.get("ARQ0N_CONFIG", _MISSING)
+_TEST_HOME = Path(tempfile.mkdtemp(prefix="arq0n-test-home-"))
 _TEST_HOME_CLEANED = False
-os.environ["OPENJARVIS_HOME"] = str(_TEST_HOME)
+os.environ["ARQ0N_HOME"] = str(_TEST_HOME)
 # An explicit config path takes precedence inside load_config(). It may point
-# at a developer's real file even when OPENJARVIS_HOME is isolated, so remove
+# at a developer's real file even when ARQ0N_HOME is isolated, so remove
 # it before config.py and its import-time constants are initialized.
-os.environ.pop("OPENJARVIS_CONFIG", None)
+os.environ.pop("ARQ0N_CONFIG", None)
 
-from ultron.core.config import GpuInfo, HardwareInfo, load_config  # noqa: E402
-from ultron.core.events import EventBus, reset_event_bus  # noqa: E402
-from ultron.core.registry import (  # noqa: E402
+from arq0n.core.config import GpuInfo, HardwareInfo, load_config  # noqa: E402
+from arq0n.core.events import EventBus, reset_event_bus  # noqa: E402
+from arq0n.core.registry import (  # noqa: E402
     AgentRegistry,
     BenchmarkRegistry,
     ChannelRegistry,
@@ -70,14 +70,14 @@ def _cleanup_test_home() -> None:
     load_config.cache_clear()
     shutil.rmtree(_TEST_HOME, ignore_errors=True)
 
-    if _ORIGINAL_OPENJARVIS_HOME is _MISSING:
-        os.environ.pop("OPENJARVIS_HOME", None)
+    if _ORIGINAL_ARQ0N_HOME is _MISSING:
+        os.environ.pop("ARQ0N_HOME", None)
     else:
-        os.environ["OPENJARVIS_HOME"] = str(_ORIGINAL_OPENJARVIS_HOME)
-    if _ORIGINAL_OPENJARVIS_CONFIG is _MISSING:
-        os.environ.pop("OPENJARVIS_CONFIG", None)
+        os.environ["ARQ0N_HOME"] = str(_ORIGINAL_ARQ0N_HOME)
+    if _ORIGINAL_ARQ0N_CONFIG is _MISSING:
+        os.environ.pop("ARQ0N_CONFIG", None)
     else:
-        os.environ["OPENJARVIS_CONFIG"] = str(_ORIGINAL_OPENJARVIS_CONFIG)
+        os.environ["ARQ0N_CONFIG"] = str(_ORIGINAL_ARQ0N_CONFIG)
 
 
 def pytest_unconfigure(config: pytest.Config) -> None:
@@ -102,22 +102,22 @@ def _no_update_check(monkeypatch: pytest.MonkeyPatch) -> None:
     set, but that only helps in CI; locally (e.g. a dev with a stale
     version-check cache and network access) it fires for real.
     """
-    monkeypatch.setenv("OPENJARVIS_NO_UPDATE_CHECK", "1")
+    monkeypatch.setenv("ARQ0N_NO_UPDATE_CHECK", "1")
 
 
 @pytest.fixture(autouse=True)
-def _isolated_openjarvis_home(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Re-assert OPENJARVIS_HOME and clear load_config()'s cache per test.
+def _isolated_arq0n_home(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Re-assert ARQ0N_HOME and clear load_config()'s cache per test.
 
-    Two related leaks (#787): (1) something changing OPENJARVIS_HOME
+    Two related leaks (#787): (1) something changing ARQ0N_HOME
     without going through monkeypatch, so it never gets reverted for later
     tests -- re-asserting it here every test is a cheap defense regardless
     of cause; (2) load_config()'s functools.lru_cache(maxsize=1) serving a
     config computed under a *different* test's environment/monkeypatched
     values instead of the current test's.
     """
-    monkeypatch.setenv("OPENJARVIS_HOME", str(_TEST_HOME))
-    monkeypatch.delenv("OPENJARVIS_CONFIG", raising=False)
+    monkeypatch.setenv("ARQ0N_HOME", str(_TEST_HOME))
+    monkeypatch.delenv("ARQ0N_CONFIG", raising=False)
     load_config.cache_clear()
     yield
     load_config.cache_clear()
@@ -387,7 +387,7 @@ def _testclient_is_local():
     """TestClient sends Host: testserver; treat it as this PC so the phone-pairing
     guard only bites in tests that send a phone's Host on purpose. Not via
     monkeypatch: some fixtures call monkeypatch.undo() mid-test."""
-    from ultron import phone_link
+    from arq0n import phone_link
 
     phone_link.LOCAL_HOSTS.add("testserver")
     yield
@@ -396,12 +396,12 @@ def _testclient_is_local():
 
 @pytest.fixture(autouse=True)
 def _reset_omniroute_cooldown():
-    """Clear ultron_brain's dead-OmniRoute cooldown between tests so an
+    """Clear arq0n_brain's dead-OmniRoute cooldown between tests so an
     unmocked ConnectError in one test never skips OmniRoute in a later test."""
-    mod = sys.modules.get("ultron.server.ultron_brain")
+    mod = sys.modules.get("arq0n.server.arq0n_brain")
     if mod is not None:
         mod._OMNIROUTE_DOWN_UNTIL = 0.0
     yield
-    mod = sys.modules.get("ultron.server.ultron_brain")
+    mod = sys.modules.get("arq0n.server.arq0n_brain")
     if mod is not None:
         mod._OMNIROUTE_DOWN_UNTIL = 0.0

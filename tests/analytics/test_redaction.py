@@ -1,4 +1,4 @@
-"""Tests for ultron.analytics.redaction.
+"""Tests for arq0n.analytics.redaction.
 
 Two layers of guarantee are tested here:
   - Value-level: ``redact()`` drops string values that match any PII
@@ -15,12 +15,12 @@ from __future__ import annotations
 
 import pytest
 
-from ultron.analytics.events import (
+from arq0n.analytics.events import (
     REGISTRY,
     known_event_names,
     validate_event,
 )
-from ultron.analytics.redaction import (
+from arq0n.analytics.redaction import (
     MAX_STR_LEN,
     hash_id,
     looks_like_pii,

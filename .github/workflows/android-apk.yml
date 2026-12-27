@@ -101,7 +101,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v7
         with:
-          name: Ultron-1.0.6-android-arm64-debug-apk
+          name: ARQ0N-1.0.6-android-arm64-debug-apk
           path: android/src-tauri/gen/android/app/build/outputs/**/*.apk
           if-no-files-found: error
           retention-days: 14

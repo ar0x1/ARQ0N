@@ -6,9 +6,9 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from ultron.agents._stubs import BaseAgent
-from ultron.agents.openhands import OpenHandsAgent
-from ultron.core.registry import AgentRegistry
+from arq0n.agents._stubs import BaseAgent
+from arq0n.agents.openhands import OpenHandsAgent
+from arq0n.core.registry import AgentRegistry
 
 
 class TestOpenHandsAgentRegistration:

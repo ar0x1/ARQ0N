@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from ultron.telemetry.efficiency import (
+from arq0n.telemetry.efficiency import (
     EfficiencyMetrics,
     compute_efficiency,
     estimate_model_bytes_per_token,

@@ -20,7 +20,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description=(
             "Route queries to the cheapest capable model "
-            "using Ultron learning/routing."
+            "using ARQ0N learning/routing."
         ),
     )
     parser.add_argument(
@@ -61,25 +61,25 @@ def main() -> None:
     args = parser.parse_args()
 
     try:
-        from ultron import Ultron
-        from ultron.learning.routing.router import (
+        from arq0n import ARQ0N
+        from arq0n.learning.routing.router import (
             HeuristicRouter,
             build_routing_context,
         )
     except ImportError:
         print(
-            "Error: openjarvis is not installed. "
+            "Error: arq0n is not installed. "
             "Install it with:  uv sync --extra dev",
             file=sys.stderr,
         )
         sys.exit(1)
 
-    # Initialize Ultron to discover available models
+    # Initialize ARQ0N to discover available models
     try:
-        j = Ultron(engine_key=args.engine)
+        j = ARQ0N(engine_key=args.engine)
     except Exception as exc:
         print(
-            f"Error: could not initialize Ultron -- {exc}\n\n"
+            f"Error: could not initialize ARQ0N -- {exc}\n\n"
             "Make sure your engine is running. For Ollama:\n"
             "  ollama serve\n"
             "  ollama pull qwen3:8b\n\n"
@@ -111,7 +111,7 @@ def main() -> None:
 
     # Select the model using the chosen strategy
     if args.strategy == "bandit":
-        from ultron.learning.routing.learned_router import LearnedRouterPolicy
+        from arq0n.learning.routing.learned_router import LearnedRouterPolicy
 
         router = LearnedRouterPolicy()
         selected_model = router.select_model(context)

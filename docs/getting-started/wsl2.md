@@ -1,6 +1,6 @@
 # WSL2 Install
 
-Ultron on Windows installs two ways: **WSL2** (this page — the
+ARQ0N on Windows installs two ways: **WSL2** (this page — the
 recommended path; identical to native Linux) or **[native Windows
 (advanced)](windows-native.md)** (Phase-1; PowerShell installer, no
 WSL2 / no Docker). Pick WSL2 for the smoothest experience.
@@ -15,19 +15,19 @@ wsl --install
 
 Then open the Ubuntu (or Debian) shell that gets installed.
 
-## Install Ultron
+## Install ARQ0N
 
 ```bash
-curl -fsSL https://codeWithNitish01.github.io/OpenUltron/install.sh | bash
+curl -fsSL https://ar0x1.github.io/ARQ0N/install.sh | bash
 ```
 
-About 3 minutes. Type `ultron` to start.
+About 3 minutes. Type `arq0n` to start.
 
 ## WSL-specific notes
 
 - The installer detects WSL via `/proc/sys/kernel/osrelease` and uses `nohup ollama serve &` instead of systemd to start the Ollama daemon (WSL2 doesn't ship systemd by default).
-- The first time you run `ultron`, the WSL kernel may show a "process running in background" notification — that's the bg-orchestrator detaching. It's expected.
-- Models are stored in WSL's filesystem (`~/.openjarvis/`), not your Windows drive. To free up space later: `ultron-uninstall` removes everything.
+- The first time you run `arq0n`, the WSL kernel may show a "process running in background" notification — that's the bg-orchestrator detaching. It's expected.
+- Models are stored in WSL's filesystem (`~/.arq0n/`), not your Windows drive. To free up space later: `arq0n-uninstall` removes everything.
 
 ## See also
 

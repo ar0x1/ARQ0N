@@ -1,0 +1,13 @@
+[package]
+name = "arq0n-mcp"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+arq0n-core = { path = "../arq0n-core" }
+arq0n-tools = { path = "../arq0n-tools" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+tokio = { workspace = true }

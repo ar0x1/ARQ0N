@@ -6,7 +6,7 @@ import builtins
 import sys
 from unittest.mock import MagicMock
 
-from ultron.tools.audio_tool import AudioTranscribeTool
+from arq0n.tools.audio_tool import AudioTranscribeTool
 
 
 class TestAudioTranscribeTool:

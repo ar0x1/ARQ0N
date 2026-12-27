@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import pytest
 
-from ultron.mcp.client import MCPClient
-from ultron.mcp.server import MCPServer
-from ultron.mcp.transport import InProcessTransport
-from ultron.tools.calculator import CalculatorTool
-from ultron.tools.think import ThinkTool
+from arq0n.mcp.client import MCPClient
+from arq0n.mcp.server import MCPServer
+from arq0n.mcp.transport import InProcessTransport
+from arq0n.tools.calculator import CalculatorTool
+from arq0n.tools.think import ThinkTool
 
 # Tool configs: (tool_class, call_arguments, expected_substring)
 _TOOL_CONFIGS = {

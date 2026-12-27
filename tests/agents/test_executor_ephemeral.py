@@ -3,11 +3,11 @@ from __future__ import annotations
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
-REGISTRY_PATH = "ultron.core.registry.AgentRegistry.get"
+REGISTRY_PATH = "arq0n.core.registry.AgentRegistry.get"
 
 
 def test_run_ephemeral_creates_and_runs_agent():
-    from ultron.agents.executor import AgentExecutor
+    from arq0n.agents.executor import AgentExecutor
 
     manager = MagicMock()
     executor = AgentExecutor(manager=manager, event_bus=MagicMock())
@@ -27,7 +27,7 @@ def test_run_ephemeral_creates_and_runs_agent():
 
 
 def test_run_ephemeral_passes_input():
-    from ultron.agents.executor import AgentExecutor
+    from arq0n.agents.executor import AgentExecutor
 
     manager = MagicMock()
     executor = AgentExecutor(manager=manager, event_bus=MagicMock())
@@ -47,13 +47,13 @@ def test_run_ephemeral_passes_input():
 
 
 def test_run_ephemeral_resolves_tools_and_preserves_security():
-    from ultron.agents.executor import AgentExecutor
-    from ultron.agents.simple import SimpleAgent
-    from ultron.core.events import EventBus
-    from ultron.core.registry import AgentRegistry, ToolRegistry
-    from ultron.core.types import ToolResult
-    from ultron.security.capabilities import CapabilityPolicy
-    from ultron.tools._stubs import BaseTool, ToolSpec
+    from arq0n.agents.executor import AgentExecutor
+    from arq0n.agents.simple import SimpleAgent
+    from arq0n.core.events import EventBus
+    from arq0n.core.registry import AgentRegistry, ToolRegistry
+    from arq0n.core.types import ToolResult
+    from arq0n.security.capabilities import CapabilityPolicy
+    from arq0n.tools._stubs import BaseTool, ToolSpec
 
     class _FlushProbe(BaseTool):
         calls = 0

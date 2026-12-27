@@ -9,17 +9,17 @@ import pytest
 
 from tests.agents.fake_engine import FakeEngine
 from tests.agents.scenario_harness import FakeSystem, ScenarioHarness
-from ultron.core.events import EventBus
+from arq0n.core.events import EventBus
 
 
 @pytest.fixture
 def scenario_harness(tmp_path):
     """Wire up real components for agent lifecycle testing (channels copy)."""
-    from ultron.agents.executor import AgentExecutor
-    from ultron.agents.manager import AgentManager
-    from ultron.agents.monitor_operative import MonitorOperativeAgent
-    from ultron.agents.scheduler import AgentScheduler
-    from ultron.core.registry import AgentRegistry
+    from arq0n.agents.executor import AgentExecutor
+    from arq0n.agents.manager import AgentManager
+    from arq0n.agents.monitor_operative import MonitorOperativeAgent
+    from arq0n.agents.scheduler import AgentScheduler
+    from arq0n.core.registry import AgentRegistry
 
     if not AgentRegistry.contains("monitor_operative"):
         AgentRegistry.register("monitor_operative")(MonitorOperativeAgent)

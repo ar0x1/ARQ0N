@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import pytest
 
-from ultron.core.types import RoutingContext
-from ultron.learning._stubs import QueryAnalyzer, RouterPolicy
-from ultron.learning.routing.router import DefaultQueryAnalyzer
+from arq0n.core.types import RoutingContext
+from arq0n.learning._stubs import QueryAnalyzer, RouterPolicy
+from arq0n.learning.routing.router import DefaultQueryAnalyzer
 
 
 class _DummyRouter(RouterPolicy):

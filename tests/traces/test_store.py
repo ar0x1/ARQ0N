@@ -5,9 +5,9 @@ from __future__ import annotations
 import time
 from pathlib import Path
 
-from ultron.core.events import EventBus, EventType
-from ultron.core.types import StepType, Trace, TraceStep
-from ultron.traces.store import TraceStore
+from arq0n.core.events import EventBus, EventType
+from arq0n.core.types import StepType, Trace, TraceStep
+from arq0n.traces.store import TraceStore
 
 
 def _make_trace(
@@ -68,10 +68,10 @@ class TestTraceStore:
         monkeypatch.setenv("USERPROFILE", str(home))
         monkeypatch.chdir(cwd)
 
-        store = TraceStore("~/.openjarvis/traces.db")
+        store = TraceStore("~/.arq0n/traces.db")
         store.close()
 
-        assert (home / ".openjarvis" / "traces.db").exists()
+        assert (home / ".arq0n" / "traces.db").exists()
         assert not (cwd / "~").exists()
 
     def test_save_and_get(self, tmp_path: Path) -> None:

@@ -10,9 +10,9 @@ import os
 
 import pytest
 
-from ultron.core.registry import EngineRegistry
-from ultron.core.types import Message, Role
-from ultron.engine.cloud import _ATLASCLOUD_POPULAR, CloudEngine
+from arq0n.core.registry import EngineRegistry
+from arq0n.core.types import Message, Role
+from arq0n.engine.cloud import _ATLASCLOUD_POPULAR, CloudEngine
 
 _ATLASCLOUD_KEY = os.environ.get("ATLASCLOUD_API_KEY", "")
 _skip_no_key = pytest.mark.skipif(

@@ -5,8 +5,8 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from ultron.core.types import Message, Role
-from ultron.engine.cloud import CloudEngine
+from arq0n.core.types import Message, Role
+from arq0n.engine.cloud import CloudEngine
 
 
 class _Stream:
